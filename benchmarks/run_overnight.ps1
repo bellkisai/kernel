@@ -21,7 +21,7 @@ param(
     [int]$LongMemEvalLimit = 0,  # 0 = full 500
     [string]$LongMemEvalModel = "gemma3:1b",
     [string]$RepoRoot = (Split-Path $PSScriptRoot -Parent),
-    [string]$ObsidianNote = (Join-Path $env:USERPROFILE "Obsidian Vault\ShrimPK Kernel\Benchmark Results.md")
+    [string]$ObsidianNote = (Join-Path $(if ($env:CLAUDE_VAULT_DIR) { $env:CLAUDE_VAULT_DIR } elseif (Test-Path "F:\Obsidian Vault") { "F:\Obsidian Vault" } else { "$env:USERPROFILE\Obsidian Vault" }) "ShrimPK Kernel\Benchmark Results.md")
 )
 
 Set-StrictMode -Version Latest
