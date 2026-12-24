@@ -9,6 +9,9 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
+  # Cargo.lock is not committed, so every run resolves dependencies afresh. Skip
+  # releases that need a newer Rust than the pinned toolchain.
+  CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
 
 jobs:
   fmt:
