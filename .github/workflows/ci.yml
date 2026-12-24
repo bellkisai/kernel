@@ -52,6 +52,11 @@ jobs:
       - uses: actions/checkout@v4
       # Pinned — keep in sync with rust-toolchain.toml (see that file's header)
       - uses: dtolnay/rust-toolchain@1.96.0
+      # Pinned: PyO3 0.25 (crates/shrimpk-python) supports Python up to 3.14, and runner
+      # images move to newer versions on their own. Raise this together with pyo3.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --workspace ${{ matrix.exclude_crates }}
         # Integration tests requiring fastembed model download are #[ignore]
